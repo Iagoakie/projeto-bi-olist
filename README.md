@@ -1,45 +1,43 @@
-# Projeto de BI de Vendas (Portfólio) | Dataset Olist
+# Análise de Vendas Olist | Projeto de Portfólio de BI End-to-End
 
-Este repositório contém os scripts SQL para a etapa de **Modelagem de Dados** de um projeto completo de Business Intelligence, utilizando o dataset público [Brazilian E-Commerce by Olist](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce).
+Este projeto apresenta uma análise de Business Intelligence completa do dataset público da Olist (Kaggle), cobrindo todo o processo desde a engenharia de dados até a criação de um dashboard interativo.
 
-O objetivo deste projeto é demonstrar o processo de ETL (Extract, Transform, Load) e a criação de um modelo dimensional otimizado para análise de performance de vendas no Power BI.
+## 🚀 Dashboard Interativo
+
+Você pode acessar e interagir com o dashboard finalizado, publicado na web (o carregamento inicial pode levar alguns segundos):
+
+**[➡️ CLIQUE AQUI PARA ACESSAR O DASHBOARD AO VIVO](https://app.powerbi.com/view?r=eyJrIjoiZDQ1OWEzODctNDViOS00MzRmLWEyYjItNzczMWZlZDFiMDliIiwidCI6ImFhNDk1ZjJjLWQzN2UtNGI1OC1hYjk1LWJmMDg3NGEzYWRiMiJ9)**
+
+---
+
+## 🏛️ Fluxo de Arquitetura de Dados
+
+O projeto foi estruturado seguindo um fluxo de BI profissional, garantindo a qualidade, performance e governança dos dados.
+
+![Fluxo de Arquitetura do Projeto Olist](Fluxo Olist (1).jpg)
 
 ---
 
-## 🎯 Metodologia: Star Schema
+## 🎯 Desafio de Negócio
 
-A abordagem utilizada foi a de **Modelagem Dimensional (Star Schema)**. Em vez de carregar os dados brutos e transacionais diretamente no Power BI, os scripts neste repositório transformam os dados em um modelo limpo e performático, composto por:
-
-* **1 Tabela Fato (FATO):** A "query central" que contém as métricas de negócio e as chaves para as dimensões.
-* **3 Tabelas Dimensão (DIM):** As tabelas de contexto (Quem, O quê, Onde) que dão significado aos números da Fato.
-
-Essa modelagem é a base para um dashboard de BI eficiente, rápido e de fácil manutenção.
-
----
+Analisar +100.000 pedidos da Olist para gerar insights acionáveis sobre a performance de Vendas, Logística e Clientes, respondendo perguntas como:
+* Qual o faturamento e ticket médio ao longo do tempo?
+* Quais são as categorias de produtos mais vendidas?
+* Qual o tempo médio de entrega e a taxa de pedidos atrasados?
+* Quais estados possuem a pior performance logística?
 
 ## 🛠️ Ferramentas Utilizadas
 
-* **Banco de Dados:** SQLite
-* **IDE SQL:** DBeaver
-* **Linguagem:** SQL
-* **Ferramenta de BI:** Power BI
-* **Controle de Versão:** Git / GitHub
+* **Engenharia de Dados:** `SQL` | `SQLite` | `DBeaver`
+* **Modelagem de Dados:** `Power Query` | `DAX`
+* **UI/UX Design:** `Figma` | `Whimsical`
+* **Visualização de Dados:** `Power BI`
+
+## 📂 Principais Etapas do Projeto
+
+1.  **Engenharia de Dados:** Os 8 CSVs brutos foram carregados no SQLite. A tabela FATO principal foi materializada usando SQL para otimizar a performance e corrigir bugs de lógica (como a inclusão de pedidos cancelados, que não possuíam itens).
+2.  **Modelagem de Dados:** Foi implementado um Modelo Estrela (Star Schema) no Power BI, conectando a FATO a 4 Dimensões (`DIM_PRODUTOS`, `DIM_CLIENTES`, `DIM_STATUS`, `dCalendario`).
+3.  **Análise (DAX):** Criação de mais de 15 medidas DAX complexas para calcular KPIs de Vendas (`Faturamento Total`, `Ticket Médio`) e Logística (`% Entregas no Prazo`, `Total Pedidos Atrasados`).
+4.  **UI/UX e Visualização:** Um layout "premium" e responsivo foi prototipado no Figma e implementado no Power BI. O dashboard final é composto por 3 páginas: um Menu de navegação, um `Overview` executivo e uma análise profunda de `Logística`.
 
 ---
-
-## 📂 Estrutura dos Scripts
-
-Os scripts SQL são responsáveis por criar as *consultas* que serão usadas como fonte de dados no Power BI:
-
-* **`01_DIM_PRODUTOS.sql`**: Cria a dimensão de Produtos, unindo dados brutos com a tabela de tradução de categorias.
-* **`02_DIM_CLIENTES.sql`**: Cria a dimensão de Clientes.
-* **`03_DIM_VENDEDORES.sql`**: Cria a dimensão de Vendedores.
-* **`04_FATO_ITENS_PEDIDO.sql`**: A Tabela Fato central, que consolida e agrega dados de pedidos, itens e pagamentos, criando a fonte principal de métricas (Preço, Frete, Total Pago, etc.) e chaves.
-
----
-
-## 🏁 Próximo Passo
-
-Os scripts deste repositório são a "fundação" do projeto. O próximo passo é conectar o Power BI a estas queries para criar as visualizações e o dashboard interativo de análise de vendas.
-
-*(**[EM BREVE]** Link para o dashboard final no Behance/NovyPro)*
